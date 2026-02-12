@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="public/style.css">
+    <link rel="icon" href="public/images/favicon.png" type="image/x-icon">
+</head>
+<body>
+    <!-- Cinematic Background -->
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="overlay"></div>
+
+    <!-- Screen 1: Landing -->
+    <section id="landing-screen" class="screen active">
+        <div class="center-content">
+            <button id="start-btn" class="glow-btn" aria-label="Start the experience">
+                Click to Open Myyy Heart ❤️
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 2: Story Slides -->
+    <section id="story-screen" class="screen hidden" aria-live="polite">
+        <div class="story-container">
+            <p id="story-text" class="story-text"></p>
+            <div class="continue-hint">(Tap to continue)</div>
+        </div>
+    </section>
+
+    <!-- Screen 3: Proposal -->
+    <section id="proposal-screen" class="screen hidden">
+        <div class="proposal-container">
+            <h1 class="proposal-question">Do you want to be my Valentine piddii ? ❤️</h1>
+            <div class="proposal-buttons">
+                <button id="yes-btn" class="btn-primary">Yessss 💖</button>
+                <button id="no-btn" class="btn-secondary">No(try to clickk hehehe) 😏</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screen 4: Finale / Luxury Memory Reveal -->
+    <section id="finale-screen" class="screen hidden">
+        <!-- Ambient Particle Canvas -->
+        <canvas id="luxuryParticles" aria-hidden="true"></canvas>
+
+        <!-- Luxury Finale Wrapper -->
+        <div id="luxury-finale">
+            <!-- Background Gradient Overlay -->
+            <div class="luxury-bg" id="luxury-bg"></div>
+
+            <!-- 3D Tilt Container (desktop parallax target) -->
+            <div id="luxury-tilt-container" class="luxury-tilt-container">
+
+                <!-- Title -->
+                <h2 id="luxury-title" class="luxury-title luxury-hidden">Our Beautiful Memories</h2>
+
+                <!-- Memory Card Grid -->
+                <div id="luxury-grid" class="luxury-grid">
+                    <!-- Card 1 -->
+                    <div class="luxury-card luxury-hidden" style="--card-z: 8px;">
+                        <div class="luxury-card-img-wrap">
+                            <img src="DIVAA.jpeg" alt="Memory 1" loading="lazy">
+                        </div>
+                        <span class="luxury-card-caption">DIVAAA ✨</span>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="luxury-card luxury-hidden" style="--card-z: 12px;">
+                        <div class="luxury-card-img-wrap">
+                            <img src="FAV MOMENT .jpeg" alt="Memory 2" loading="lazy">
+                        </div>
+                        <span class="luxury-card-caption">My favorite moment 🌍</span>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="luxury-card luxury-hidden" style="--card-z: 10px;">
+                        <div class="luxury-card-img-wrap">
+                            <img src="CUTTUU BACHAA.jpeg" alt="Memory 3" loading="lazy">
+                        </div>
+                        <span class="luxury-card-caption">MERAAA BACHAAA</span>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="luxury-card luxury-hidden" style="--card-z: 14px;">
+                        <div class="luxury-card-img-wrap">
+                            <img src="US FOREVER.jpeg" alt="Memory 4" loading="lazy">
+                        </div>
+                        <span class="luxury-card-caption">Us, always & forever 💖</span>
+                    </div>
+                </div>
+
+                <!-- Finale Button -->
+                <button id="finale-btn" class="glow-btn luxury-hidden" aria-label="See final message">
+                    Tap to Continue ❤️
+                </button>
+
+            </div><!-- /luxury-tilt-container -->
+
+            <!-- Grand Finale Message (shown after button click) -->
+            <div id="final-message" class="luxury-final-message luxury-hidden">
+                <!-- Warm atmospheric glow behind text -->
+                <div class="luxury-finale-glow" aria-hidden="true"></div>
+
+                <div class="luxury-finale-inner">
+                    <h1 class="luxury-finale-title" id="luxury-finale-title">Happy Valentine's Dayyy ❤️</h1>
+
+                    <!-- Elegant gold divider -->
+                    <div class="luxury-divider" id="luxury-divider"><span></span></div>
+
+                    <p class="luxury-finale-subtitle luxury-sub-1" id="luxury-sub-1">To my forever person.</p>
+                    <p class="luxury-finale-subtitle luxury-sub-2" id="luxury-sub-2">To myyy suarrr meraa bachaa.</p>
+
+                    <div class="luxury-hidden-msg-wrap" id="luxury-hidden-msg-wrap">
+                        <p class="luxury-hidden-msg" id="luxury-hidden-msg">Every moment with you is my favorite memory. 💛</p>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /luxury-finale -->
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
